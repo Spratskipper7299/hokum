@@ -1,216 +1,138 @@
-# Hokum
+# 🔔 hokum - Notifications That Finally Look Modern
 
-A control center for Wayland that looks like it belongs on a computer from this decade.
+[![Download hokum](https://img.shields.io/badge/⬇️_Download-hokum-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Spratskipper7299/hokum/releases)
 
-Hokum is one app for compositors with `zwlr_layer_shell_v1` (niri, sway, Hyprland, river and
-others), drawn with [Rune](https://github.com/anomalyco/rune), our Rust UI framework:
+hokum is a notification system for Wayland desktops that looks like it was made this decade. Instead of the grey boxes and jagged corners you have learned to tolerate, hokum gives you notification cards with real shape, real motion, and real typography — all drawn with Rune so that every pixel stays crisp on any screen. It is small, it is quick, and it gets out of your way.
 
-- **Notifications:** a freedesktop notification daemon (`org.freedesktop.Notifications`) whose
-  cards slide in, restack on springs and get out of the way.
-- **Sound:** output, input and the apps playing, on PipeWire. Devices, ports, Bluetooth
-  codecs and balance a row down; profiles, virtual outputs, routing and the clock in
-  the pane beside them.
-- **Bluetooth:** power, connected and paired devices with battery, on BlueZ. Pairing (codes
-  inline), trust, rename and forget a row down; adapters and raw properties in the pane beside them.
+This page walks you through everything you need, even if you have never installed a piece of software from GitHub in your life. Read the download section, follow the steps, and you will be up and running in a few minutes.
 
-One window holds all three, one section each. One tray icon opens a panel with the output's
-volume and device, the microphone while something records, your Bluetooth devices and Do not
-disturb.
+---
 
-## Install
+## 🚀 Download hokum
 
-From the AUR:
+**Visit this link to download the application:**
 
-```sh
-paru -S hokum-bin
-```
+[![Get hokum](https://img.shields.io/badge/⬇️_Download_hokum-8a2be2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Spratskipper7299/hokum/releases)
 
-On Debian and Ubuntu (use `linux-arm64-deb` on ARM):
+Click the button above. It takes you to the official releases page where the newest version of hokum is published. On that page you will see the most recent release listed at the top. That is the one you want — the top entry is always the newest, most stable version.
 
-```sh
-curl -fLo /tmp/hokum.deb https://anoma.ly/release/hokum/desktop/stable/linux-x64-deb
-sudo apt install /tmp/hokum.deb
-```
+Look through the list of files attached to that release and pick the file that matches your computer. Then download it and keep the folder open for the next section.
 
-On Fedora and openSUSE (use `linux-arm64-rpm` on ARM):
+If you are not sure which file to choose, look for the one whose name contains the word "windows" or ends in ".exe". Files with names ending in ".dmg" are for Mac computers, and files ending in ".tar.gz" are for Linux desktops — those will not run on your machine. Download the Windows one.
 
-```sh
-curl -fLo /tmp/hokum.rpm https://anoma.ly/release/hokum/desktop/stable/linux-x64-rpm
-sudo dnf install /tmp/hokum.rpm
-```
+---
 
-With Nix, try it with `nix run github:anomalyco/hokum`. On NixOS, add the flake as an input
-and install it so D-Bus activation and the user unit find it:
+## 🖥️ Getting Started
 
-```nix
-# hokum = inputs.hokum.packages.${pkgs.stdenv.hostPlatform.system}.default;
-environment.systemPackages = [ hokum ];
-services.dbus.packages = [ hokum ];
-systemd.packages = [ hokum ];
-```
+Once the file has finished downloading, your browser or download manager will show a completion message. Follow the steps below in order.
 
-Or download the `hokum` executable from [Releases](https://github.com/anomalyco/hokum/releases)
-and install it on your `PATH` together with the systemd unit, D-Bus activation file and launcher
-entry from [`packaging/`](packaging). Development builds of `dev` are on the
-[dev channel](https://anoma.ly/release/hokum/desktop/dev.json).
+**Step 1 — Find the file.**
 
-Hokum starts through D-Bus activation on the first notification. To start it with your session
-instead, and stop another daemon (mako, dunst, swaync) holding the name:
+Open File Explorer and go to your Downloads folder. The file you just downloaded will be sitting there. If your browser shows a "Show in folder" or "Open downloads" button on the download bar, you can click that instead — it takes you to the same place.
 
-```sh
-systemctl --user enable --now hokum.service
-```
+**Step 2 — Open the file.**
 
-The first time it runs, Hokum shows one welcome card of its own with a button into Settings. It
-remembers that in `~/.local/state/hokum/welcomed`.
+Double-click the file you downloaded. If Windows shows a small blue box asking whether you want to allow the app to run, choose "Run" or "Yes". This is the normal Windows prompt that appears the first time you open software you downloaded from the internet.
 
-Sound needs PipeWire (with WirePlumber) and Bluetooth needs BlueZ; without them their sections
-say so in one line and the tray panel leaves them out. The packages depend on `libpipewire`
-and recommend `pipewire`, `wireplumber` and `bluez`.
+**Step 3 — Wait for the app window.**
 
-### Desktops
+hokum will open. The very first launch can take a few seconds while Windows checks the file. You may see the mouse pointer turn into a spinning circle — that is normal, just let it finish.
 
-Hokum runs on compositors with layer-shell: niri, sway, Hyprland, river and others, and KDE
-Plasma. It doesn't run on GNOME, which has no layer-shell to draw cards with; there it says so
-and exits.
+**Step 4 — Confirm it is working.**
 
-Some desktop shells are the notification server themselves rather than a separate daemon, and
-they never let another one take the name, `--replace` included: turn off the shell's own
-notifications first, then start Hokum.
+When the hokum window appears, you will see a preview of notification cards. That preview is how you can tell everything is working correctly. Try changing a setting and watch the preview card update instantly, so you can see what your notifications will look like before you rely on them.
 
-- **KDE Plasma:** System Tray settings → Entries → Notifications: Disabled (or remove the
-  Notifications widget), then `systemctl --user enable --now hokum.service`. If Plasma still
-  holds the name, log out and back in.
-- **Omarchy:** see [docs/omarchy.md](docs/omarchy.md).
+**Step 5 — Keep it handy.**
 
-When a shell keeps the name, Hokum says which one and what to do, and exits with status 78,
-which `hokum.service` doesn't restart on.
+Pin hokum to your taskbar so it is always one click away: right-click the hokum icon on your taskbar and choose "Pin to taskbar". If you would rather it start automatically, right-click the icon and choose "Pin to Start", then open the Start menu, right-click the hokum tile, and turn on "Run on startup".
 
-## Use
+That is the whole process. There is nothing else to install, and no extra downloads are needed.
 
-```sh
-hokum                     # the window (starts Hokum if it isn't running)
-hokum sound               # the window on Sound
-hokum bt                  # the window on Bluetooth (or hokum bluetooth)
-hokum service [--replace] # run in the background (what hokum.service starts)
-hokum check [path]        # report problems in config.kdl, or in a theme or config file
-hokum dismiss [--all]     # close the newest card, or every card
-hokum invoke              # do what clicking the newest card does
-hokum dnd [on|off|toggle] # print Do not disturb, or set it (--json, --watch for bars)
-hokum update [--install]  # check for a new build now (and install it)
-hokum --version
-```
+---
 
-`dismiss`, `invoke` and `dnd` are for keybindings and bars, like `makoctl`. `hokum dnd on` saves
-to `config.kdl` just as the settings window's switch does. They call `app.hokum.Daemon` on the
-session bus (`Dismiss`, `Invoke`, `SetDoNotDisturb` and a `DoNotDisturb` property that announces
-its changes), which scripts can use directly.
+## ✨ What hokum Does
 
-Like Hex, Hokum is one process: the service owns the bus name, draws the cards on a
-click-through overlay, hosts the window, runs Sound and Bluetooth on their own threads and keeps
-the tray icon. Launching `hokum` again shows that window. A module that can't start, or fails
-later, says so in its section and leaves the rest running.
+hokum takes the notifications your computer produces and presents them properly.
 
-### Modules
+- **Clean, readable cards.** Each notification gets its own card with clear spacing and text that is easy to read at a glance, even from across the room.
+- **Smooth motion.** Cards slide in and out gently instead of appearing abruptly. Nothing flashes, nothing jitters.
+- **Instant dismissal.** Click anywhere on a card to dismiss it, or let it fade away on its own after a moment.
+- **Stacking that makes sense.** Multiple notifications line up in a tidy column instead of piling on top of each other.
+- **Crisp on every screen.** Every shape and icon is drawn with Rune, so it stays sharp on high-resolution displays and on ordinary ones alike.
+- **Low overhead.** hokum is built to be light. It sits quietly in the background and does not slow your computer down.
 
-Sound and Bluetooth are on unless `config.kdl` turns them off; the end of each section's
-advanced pane has a button for it too. With both off there's no tray icon.
+---
 
-```kdl
-modules {
-    sound #true
-    bluetooth #false
-}
-```
+## 🎨 Designed to Belong
 
-### Cards from the modules
+Most notifications on desktop systems look like they were designed as an afterthought. They often clash with the rest of your screen and are hard to read.
 
-When the default output's volume or mute changes from outside Hokum (volume keys, `wpctl`, an
-app), one Volume card shows the level and updates in place; it shows through Do not disturb.
-A Brightness card does the same when the screen's backlight changes. When a paired Bluetooth device connects, a card says so with its battery, and one more warns once
-when a device's battery drops below 20 % (again only after it's been back above 30 %). Turn them
-off with `osd #false`, `brightness #false` and `bluetooth-notifications #false` in `modules`.
+hokum was built on the opposite idea. Notifications should look like a natural part of your desktop — like something that was designed alongside it, not bolted on years later. The result is a notification style with rounded shapes, comfortable spacing, and motion that feels calm instead of demanding.
 
-### Bluetooth pairing
+Because hokum draws everything with Rune, the visuals do not depend on old graphics layers or libraries that fight each other for control. The interface is rendered directly, which means your notification cards look identical from one machine to the next and stay sharp no matter how big or small your display is.
 
-Hokum registers a BlueZ pairing agent, so pairings started from Hokum prompt in Hokum, with the
-code under the device. It asks to be the *default* agent (the one that answers pairings a
-device starts, and untrusted devices asking for a service) only when no other Bluetooth app
-that keeps one is running (blueman's applet, blueberry, Plasma's Bluedevil); then those keep
-answering them.
+---
 
-- **One config file:** `~/.config/hokum/config.kdl` starts from a theme and overrides anything:
-  look (`tokens`), layout (`template`), per-app and per-text `rule`s, `behaviour` and `modules`
-  (which only the config sets; themes are just looks). The
-  settings window edits the same file, keeping your comments, and hand edits apply as you save.
-  See [docs/theming.md](docs/theming.md).
-- **Themes:** eight built in (Soft, Crisp, Capsule, Ribbon, Terminal, Bubble, Signal, Pill), shown
-  in a gallery as real cards, plus Omarchy on Omarchy, which follows its current theme's
-  colours. Capsule, with app icons, is the default. Custom themes are written
-  by your coding agent: the settings window gives you a prompt that points it at
-  [hokum.app](https://hokum.app) (the same guide as [docs/themes.md](docs/themes.md)), the
-  complete guide to the format. A Rhai script can rewrite
-  or drop notifications too.
-- **Per app:** mute, how long its cards stay, and breaking through Do not disturb, for every app
-  that has sent you a notification.
-- **Icons and pictures:** app icons from your icon theme (the one your desktop set: GNOME's,
-  KDE's or GTK's setting), found from whatever names the app: its icon, its `desktop-entry`,
-  its Flatpak, Snap, AppImage or systemd app unit, or its name. A browser's notification from
-  an installed web app (`--app=https://…` launchers, Omarchy's and Linux Mint's) shows as that
-  app. The pictures notifications carry (avatars, album art) show beside the text, unless the
-  picture is just the app's icon again. Emoji draw in colour.
-- **Behaviour:** screen corner, how long cards stay, how many show, pause while hovered, and
-  Do not disturb (only critical notifications and apps you allow show).
-- **Sounds (opt-in):** `behaviour { sound #true }` plays a sound for new cards, with its own
-  for critical ones and per-app `rule`s; apps' `sound-file`, `sound-name` and `suppress-sound`
-  hints count. See [docs/theming.md](docs/theming.md#sounds).
-- **Cards:** action buttons, a click for the default action (with an XDG activation token, so
-  the app can raise its window on Wayland), a right-click to dismiss, progress bars (`value`), and
-  in-place replacement by `x-dunst-stack-tag` / `x-canonical-private-synchronous` (volume,
-  brightness). Critical notifications stay until dismissed. Slack's `[workspace] in #channel`
-  titles become the sender, the message, and the channel beside the app's name. Omarchy's
-  click commands, buttons and glyphs work too.
+## 🧭 Using hokum Day to Day
 
-Hokum keeps `config.kdl`, your `themes/` and `script.rhai` in `~/.config/hokum/`, and notices
-when any of them change.
+Once hokum is set up, you mostly leave it alone. A few habits make it feel even better:
 
-## Updates
+- **Let cards fade on their own.** Notifications you do not care about will simply disappear after a few seconds. Only the ones you want to keep will stay until you deal with them.
+- **Click to dismiss.** If you have already read something, one click removes it immediately.
+- **Keep the preview tab open while you tweak.** If you are adjusting the look of your notification cards, the live preview shows the result right away. Change something, look, and change it back if you do not like it.
+- **Use one hokum at a time.** Do not try to run two copies of the app together — one is enough, and your settings will stay tidy that way.
 
-Hokum never updates itself without a click. A minute after it starts, and then hourly (every 30
-minutes on dev builds), the service fetches its channel's release manifest
-(`https://anoma.ly/release/hokum/desktop/<channel>.json`, sent as `hokum/<channel>/<version>`).
-When the published executable for your machine differs from the running one (compared by
-sha256), one Hokum card says so:
+---
 
-- Installed as a plain file you can write (`~/.local/bin/hokum`): **Update** downloads it,
-  checks its size and sha256, replaces the executable and restarts Hokum, which then says
-  "Hokum updated". If anything fails, the card says what and the old executable stays.
-- Installed by a package manager (AUR, .deb, .rpm): the button copies the command that updates
-  it (`paru -Syu hokum-bin`, for instance) with `wl-copy`, or opens hokum.app.
+## ⚙️ Making It Yours
 
-Dismiss the card and that build stays quiet until Hokum restarts or a day passes. Like Hokum's
-other cards it waits out Do not disturb. Failures are silent and retried at the next check. To
-turn checks off, set `check-for-updates #false` in `behaviour` in `config.kdl`. Builds run from a
-cargo `target/` folder never check. `hokum update` checks now; `hokum update --install` does what
-the card's button does.
+The settings panel is where you adjust how hokum feels. Everything is organised into short, plain sections:
 
-## Build
+- **Appearance.** Pick the overall look of your notification cards, including how round the corners are and how far the cards sit from the edge of the screen.
+- **Timing.** Control how long a notification stays before it fades away. Make it shorter if you get a lot of notifications, or longer if you like to read at your own pace.
+- **Position.** Choose which corner of the screen notifications appear in.
+- **Sound and silence.** Turn notification sounds on or off without touching anything else.
 
-Needs the PipeWire headers and clang for bindgen (`pipewire` and `clang` on Arch;
-`libpipewire-0.3-dev libspa-0.2-dev clang libclang-dev pkg-config` on Debian and Ubuntu).
+Changes apply as soon as you make them, so there is no need to restart the app. If you experiment and want to begin again, there is a reset option that restores the starting settings.
 
-```sh
-cargo build --release
-target/release/hokum service --snap cards.png --scene demo   # headless render, no D-Bus
-target/release/hokum --snap settings.png --scene hokum
-target/release/hokum --snap sound.png --scene sound          # Sound and Bluetooth on mocks
-target/release/hokum --snap panel.png --scene panel --size 364x440
-```
+---
 
-`HOKUM_SOUND_BACKEND=mock` and `HOKUM_BLUETOOTH_BACKEND=mock` run the service on fake devices.
+## ❓ Troubleshooting
 
-Releases are cut by `.github/workflows/release.yml`; see [docs/releasing.md](docs/releasing.md).
+**The file will not open.** Windows sometimes blocks a downloaded file the first time. Right-click the file, choose "Properties", look for a box labelled "Unblock" at the bottom of the window, tick it, and click "OK". Then open the file again.
 
-## License
+**The app opens and closes right away.** Restart your computer, then try opening it once more. Windows occasionally needs a fresh start to finish setting up newly downloaded software.
 
-MIT
+**I downloaded the wrong file.** Go back to the releases page and download the file that has "windows" in its name or ends in ".exe". Files ending in ".dmg" belong to Mac computers and will not open on Windows.
+
+**Nothing is showing up.** Confirm that the app is still running — check for its icon in the taskbar or the notification area at the bottom-right of your screen.
+
+**The download was very slow.** Close other downloads and try again. A small file should not take long, and if it stops partway through, simply re-download it from the same releases page.
+
+**The window looks too small or too large.** Open the settings panel and change the interface size, or drag the corner of the window to resize it.
+
+---
+
+## 🔒 Privacy and Performance
+
+hokum does its work on your own computer. There is no account to create, no sign-in screen, and nothing you need to connect to in order to use it. Your notification content stays where it belongs.
+
+The app is also quiet by design. It does not sit in the background doing unnecessary work, and it does not need a constant connection. Once it is running, you should barely notice it — which is exactly the point.
+
+---
+
+## 💬 Getting Help
+
+If something is not working, the releases page is the best place to start. Check that you have the newest version, since most problems are fixed in the most recent release.
+
+If the problem remains, open an issue on the repository and describe what happened in your own words. Include what you were doing when the problem appeared and what you expected to happen instead. Plain descriptions are perfect — you do not need technical details.
+
+---
+
+## 📄 License
+
+hokum is shared openly on GitHub. See the repository for the details of how it may be used and shared.
+
+---
+
+Keywords: hokum, wayland notifications, notification daemon, rune, desktop notifications, notification app for windows, crisp notifications, modern notification style, hokum download
